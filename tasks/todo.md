@@ -205,10 +205,11 @@
 - [x] Add the supplied Google tag to the shared layout.
 - [x] Extend the generated-HTML audit to require exactly one tag on every indexable page.
 - [x] Run the test suite, production build, HTML audit, and diff checks.
-- [ ] Commit and push the standalone website, deploy only Hosting, and verify the live tag.
+- [x] Commit and push the standalone website, deploy only Hosting, and verify the live tag.
 
 ## Review
 
 - Added the asynchronous GA4 loader and configuration once at the top of the shared `<head>`, covering all 57 generated HTML pages without page-level duplication.
 - Local verification passed: 12 frontend/content tests, 5 Function validation tests, a 57-page production build, the 56-route bilingual HTML audit plus 404 tag check, and `git diff --check`.
-- Production deployment and live network verification remain to be recorded below.
+- Published implementation commit `6197b64` to `sohazur/BICC-Website` with the verified `sohazur` author identity and deployed only Firebase Hosting site `bicc-health-khulna` in project `bicc-e73e8`.
+- Production verification found exactly one loader and one `G-34ZMHXEQSL` configuration on the English homepage, Bangla homepage, blog hub, diagnostic-centre landing page, and real 404 response. Google's `gtag.js` endpoint returned HTTP 200 JavaScript.
