@@ -190,3 +190,25 @@
 - Google Search Console confirmed **Indexing requested** and added each of these URLs to its priority crawl queue: `https://biswasclinic.com/`, `/services`, `/blog`, `/bn`, and `/services/diagnostic-centre-khulna`.
 - At inspection time, the English homepage, services hub, Bangla homepage, and diagnostic-centre page were already reported as indexed. The blog hub was reported as **Discovered – currently not indexed**, so its successful priority-queue confirmation is the most material new submission.
 - Manual submission is a crawl request rather than an indexing guarantee. Google controls when it recrawls and whether a URL remains indexed; repeated submissions do not improve priority.
+
+# Google Analytics 4 installation — 2026-08-24
+
+## Specification
+
+- Install GA4 measurement ID `G-34ZMHXEQSL` once in the shared Astro layout so every English, Bangla, article, service, specialist, and 404 page receives the same Google tag.
+- Keep the tag asynchronous and immediately inside `<head>` so it does not block page rendering or require duplicate page-level snippets.
+- Do not send appointment form values, names, phone numbers, notes, or other patient information to Google Analytics; this installation is limited to the standard page-view tag.
+- Preserve the standalone `BICC-Website` repository and deploy only Firebase Hosting target `bicc-health-khulna`.
+
+## Checklist
+
+- [x] Add the supplied Google tag to the shared layout.
+- [x] Extend the generated-HTML audit to require exactly one tag on every indexable page.
+- [x] Run the test suite, production build, HTML audit, and diff checks.
+- [ ] Commit and push the standalone website, deploy only Hosting, and verify the live tag.
+
+## Review
+
+- Added the asynchronous GA4 loader and configuration once at the top of the shared `<head>`, covering all 57 generated HTML pages without page-level duplication.
+- Local verification passed: 12 frontend/content tests, 5 Function validation tests, a 57-page production build, the 56-route bilingual HTML audit plus 404 tag check, and `git diff --check`.
+- Production deployment and live network verification remain to be recorded below.

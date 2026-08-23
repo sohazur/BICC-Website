@@ -6,6 +6,7 @@ const localizedRoutes = [...sitemap.matchAll(/<loc>https:\/\/biswasclinic\.com(.
 const errors = [];
 const titles = new Map();
 const descriptions = new Map();
+const measurementId = 'G-34ZMHXEQSL';
 
 const fileForRoute = (route) => route === '/'
   ? join(root, 'index.html')
@@ -18,6 +19,13 @@ const unescapeHtml = (value = '') => value
   .replaceAll('&#39;', "'")
   .replaceAll('&lt;', '<')
   .replaceAll('&gt;', '>');
+
+const auditGoogleTag = (html, route) => {
+  const loaderCount = (html.match(new RegExp(`googletagmanager\\.com/gtag/js\\?id=${measurementId}`, 'g')) || []).length;
+  const configCount = (html.match(new RegExp(`gtag\\(['\"]config['\"],\\s*['\"]${measurementId}['\"]\\)`, 'g')) || []).length;
+  if (loaderCount !== 1) errors.push(`${route}: expected one Google tag loader, found ${loaderCount}`);
+  if (configCount !== 1) errors.push(`${route}: expected one Google tag config, found ${configCount}`);
+};
 
 for (const route of localizedRoutes) {
   let html;
@@ -50,7 +58,10 @@ for (const route of localizedRoutes) {
   }
   if (/meta name="keywords"/i.test(html)) errors.push(`${route}: obsolete meta keywords present`);
   if (/noindex/i.test(capture(html, /<meta name="robots" content="(.*?)">/s))) errors.push(`${route}: indexable route is marked noindex`);
+  auditGoogleTag(html, route);
 }
+
+auditGoogleTag(await readFile(join(root, '404.html'), 'utf8'), '/404');
 
 for (const homeFile of ['index.html', 'bn.html']) {
   const html = await readFile(join(root, homeFile), 'utf8');
@@ -69,4 +80,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Generated HTML audit passed: ${localizedRoutes.length} indexable bilingual routes, unique metadata, valid canonical/hreflang/JSON-LD, 156 tests and 60 doctors in both home documents.`);
+console.log(`Generated HTML audit passed: ${localizedRoutes.length} indexable bilingual routes, unique metadata, valid canonical/hreflang/JSON-LD, one GA4 tag per page, 156 tests and 60 doctors in both home documents.`);

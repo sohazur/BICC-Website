@@ -27,6 +27,14 @@ const documentTitle = title.includes('BICC') ? title : `${title} | BICC`;
 <!doctype html>
 <html lang={lang === 'bn' ? 'bn-BD' : 'en-BD'}>
   <head>
+    <!-- Google tag (gtag.js) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-34ZMHXEQSL"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-34ZMHXEQSL');
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{documentTitle}</title>
@@ -62,4 +70,3 @@ const documentTitle = title.includes('BICC') ? title : `${title} | BICC`;
     <MobileActions lang={lang} />
   </body>
 </html>
-
