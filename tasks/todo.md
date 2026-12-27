@@ -213,3 +213,22 @@
 - Local verification passed: 12 frontend/content tests, 5 Function validation tests, a 57-page production build, the 56-route bilingual HTML audit plus 404 tag check, and `git diff --check`.
 - Published implementation commit `6197b64` to `sohazur/BICC-Website` with the verified `sohazur` author identity and deployed only Firebase Hosting site `bicc-health-khulna` in project `bicc-e73e8`.
 - Production verification found exactly one loader and one `G-34ZMHXEQSL` configuration on the English homepage, Bangla homepage, blog hub, diagnostic-centre landing page, and real 404 response. Google's `gtag.js` endpoint returned HTTP 200 JavaScript.
+
+# Public doctor directory update — 2026-12-27
+
+## Scope and verification plan
+
+Remove the requested doctor from both language versions of the public website. Keep the remaining 59 listings in their original order and specialty groups, with nine in medicine and heart care. Keep patient-facing totals and search metadata in sync with the directory. Limit the release to the standalone BICC-Website repository and the bicc-health-khulna Hosting site.
+
+- [x] Check the live listing, website repository, deployment configuration and references in both languages.
+- [x] Remove the matched records, update related totals and revise the directory checks.
+- [x] Test, build and audit the generated site. Compare the remaining listings against the previous release.
+- [x] Push the scoped change and release only the patient website to Firebase Hosting.
+- [x] Verify live English and Bangla search, specialty listings, totals and browser diagnostics.
+
+## Review
+
+- Removed the matching listing from both directories. Page descriptions, About and consultation content now use totals calculated from the directory in each language. The HTML audit checks every rendered name in order.
+- All 12 frontend and content tests and 5 enquiry validation tests passed. Built 57 pages and passed the HTML audit and diff checks. Compared the doctor cards against the previous build across all 14 pages with listings. Every remaining card matched in content and order.
+- Released website commit `f84fb86` to Firebase Hosting site `bicc-health-khulna`. All 12 updated pages and the directory script on biswasclinic.com returned HTTP 200 and matched the verified build byte for byte.
+- Verified 59 doctors and nine medicine and heart specialists on the live site. Searches for the removed name returned zero matches in both languages, and searches for a remaining doctor returned the correct listing. Chrome checks including 390 px mobile emulation showed no console errors, first-party request failures or horizontal overflow.
