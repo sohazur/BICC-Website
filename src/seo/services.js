@@ -1,3 +1,5 @@
+import { doctorCount } from './doctors';
+
 export const services = [
   {
     slug: 'diagnostic-centre-khulna', icon: 'microscope',
@@ -117,17 +119,17 @@ export const services = [
     slug: 'doctor-consultation-khulna', icon: 'doctor',
     title: { en: 'Specialist doctor consultation in Khulna', bn: 'খুলনায় বিশেষজ্ঞ ডাক্তার পরামর্শ' },
     meta: {
-      en: 'Search BICC’s owner-provided 60-doctor bilingual directory by specialty, degree or institution. Call to confirm today’s chamber schedule.',
-      bn: 'বিশেষজ্ঞতা, ডিগ্রি বা প্রতিষ্ঠান দিয়ে BICC-এর প্রতিষ্ঠান-প্রদত্ত ৬০ জন ডাক্তারের দ্বিভাষিক তালিকা খুঁজুন। চেম্বারের সময় ফোনে নিশ্চিত করুন।'
+      en: `Search BICC’s owner-provided ${doctorCount.en}-doctor bilingual directory by specialty, degree or institution. Call to confirm today’s chamber schedule.`,
+      bn: `বিশেষজ্ঞতা, ডিগ্রি বা প্রতিষ্ঠান দিয়ে BICC-এর প্রতিষ্ঠান-প্রদত্ত ${doctorCount.bn} জন ডাক্তারের দ্বিভাষিক তালিকা খুঁজুন। চেম্বারের সময় ফোনে নিশ্চিত করুন।`
     },
     answer: {
-      en: 'BICC publishes 60 owner-provided doctor records across medicine, gynaecology, surgery, orthopaedics, kidney care, child health and other specialties. Chamber schedules can change; the website does not claim a slot until BICC confirms it.',
-      bn: 'BICC-এর প্রতিষ্ঠান-প্রদত্ত তালিকায় মেডিসিন, গাইনি, সার্জারি, অর্থোপেডিকস, কিডনি, শিশু স্বাস্থ্যসহ বিভিন্ন বিভাগে ৬০ জন চিকিৎসক আছেন। চেম্বারের সময় বদলাতে পারে; BICC নিশ্চিত না করা পর্যন্ত ওয়েবসাইট কোনো সিরিয়াল নিশ্চিত বলে না।'
+      en: `BICC publishes ${doctorCount.en} owner-provided doctor records across medicine, gynaecology, surgery, orthopaedics, kidney care, child health and other specialties. Chamber schedules can change; the website does not claim a slot until BICC confirms it.`,
+      bn: `BICC-এর প্রতিষ্ঠান-প্রদত্ত তালিকায় মেডিসিন, গাইনি, সার্জারি, অর্থোপেডিকস, কিডনি, শিশু স্বাস্থ্যসহ বিভিন্ন বিভাগে ${doctorCount.bn} জন চিকিৎসক আছেন। চেম্বারের সময় বদলাতে পারে; BICC নিশ্চিত না করা পর্যন্ত ওয়েবসাইট কোনো সিরিয়াল নিশ্চিত বলে না।`
     },
     aliases: { en: ['doctor appointment', 'doctor serial', 'chamber schedule'], bn: ['ডাক্তার অ্যাপয়েন্টমেন্ট', 'ডাক্তার দেখানোর সিরিয়াল', 'চেম্বারের সময়'] },
     available: {
-      en: ['60 bilingual owner-provided doctor records', 'Specialty and name search', 'Qualifications and institution details', 'Phone confirmation on every doctor card'],
-      bn: ['প্রতিষ্ঠান-প্রদত্ত ৬০ জন ডাক্তারের দ্বিভাষিক তথ্য', 'বিশেষজ্ঞতা ও নাম দিয়ে খোঁজ', 'ডিগ্রি ও প্রতিষ্ঠানের তথ্য', 'প্রতিটি ডাক্তার কার্ডে ফোনে নিশ্চিত করার ব্যবস্থা']
+      en: [`${doctorCount.en} bilingual owner-provided doctor records`, 'Specialty and name search', 'Qualifications and institution details', 'Phone confirmation on every doctor card'],
+      bn: [`প্রতিষ্ঠান-প্রদত্ত ${doctorCount.bn} জন ডাক্তারের দ্বিভাষিক তথ্য`, 'বিশেষজ্ঞতা ও নাম দিয়ে খোঁজ', 'ডিগ্রি ও প্রতিষ্ঠানের তথ্য', 'প্রতিটি ডাক্তার কার্ডে ফোনে নিশ্চিত করার ব্যবস্থা']
     },
     confirm: {
       en: ['Current chamber day and time', 'Consultation fee and payment method', 'Which previous records to bring', 'Whether the requested doctor is accepting patients'],

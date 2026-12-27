@@ -64,9 +64,9 @@ test('publishes all 156 tests behind searchable expandable categories', () => {
   expect(host.textContent).toContain('DIGITAL X-RAY PNS');
 });
 
-test('publishes the 60-doctor bilingual directory with useful specialty filters', () => {
+test('publishes the bilingual doctor directory with useful specialty filters', () => {
   act(() => root.render(<App />));
-  expect(host.querySelector('#doctor-search').parentElement.textContent).toContain('60 doctors');
+  expect(host.querySelector('#doctor-search').parentElement.textContent).toContain('59 doctors');
   const gynaeButton = [...host.querySelectorAll('.filter-pills button')].find((button) => button.textContent.includes('Gynaecology'));
   click(gynaeButton);
   expect(host.textContent).toContain('Dr. Shamima Jahan Sathi');

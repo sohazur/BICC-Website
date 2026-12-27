@@ -6,6 +6,7 @@ import Diagnostics from '../components/Diagnostics';
 import Doctors from '../components/Doctors';
 import Booking from '../components/Booking';
 import Visit from '../components/Visit';
+import { doctorCount } from '../seo/doctors';
 import { Clinic, Pharmacy } from '../components/CareSections';
 import { copy, PHONE_LINK } from '../content';
 import { entityGraph } from '../seo/schema';
@@ -13,7 +14,7 @@ import { entityGraph } from '../seo/schema';
 const lang = 'en';
 const t = JSON.parse(JSON.stringify(copy[lang]));
 ---
-<BaseLayout lang={lang} path="/" title="Diagnostic Centre & Clinic in Khulna — BICC" description="Find 156 diagnostic tests, 60 specialist listings, clinic admission, OT and cabin support at BICC in Sonadanga, Khulna. Call to confirm details." schemas={[entityGraph]}>
+<BaseLayout lang={lang} path="/" title="Diagnostic Centre & Clinic in Khulna — BICC" description={`Find 156 diagnostic tests, ${doctorCount.en} specialist listings, clinic admission, OT and cabin support at BICC in Sonadanga, Khulna. Call to confirm details.`} schemas={[entityGraph]}>
   <Hero lang={lang} t={t} />
   <Discovery lang={lang} />
   <Diagnostics client:load lang={lang} t={t} />

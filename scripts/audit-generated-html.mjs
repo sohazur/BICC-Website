@@ -63,10 +63,14 @@ for (const route of localizedRoutes) {
 
 auditGoogleTag(await readFile(join(root, '404.html'), 'utf8'), '/404');
 
-for (const homeFile of ['index.html', 'bn.html']) {
+for (const [lang, homeFile] of [['en', 'index.html'], ['bn', 'bn.html']]) {
   const html = await readFile(join(root, homeFile), 'utf8');
+  const directory = JSON.parse(await readFile(new URL(`../src/data/doctors_${lang}.json`, import.meta.url), 'utf8'));
+  const doctors = Object.values(directory).flat();
   const doctorCards = (html.match(/class="doctor-card"/g) || []).length;
-  if (doctorCards !== 60) errors.push(`${homeFile}: expected 60 server-rendered doctors, found ${doctorCards}`);
+  if (doctorCards !== doctors.length) errors.push(`${homeFile}: expected ${doctors.length} server-rendered doctors, found ${doctorCards}`);
+  const names = [...html.matchAll(/<article class="doctor-card">.*?<h3>(.*?)<\/h3>/gs)].map(([, name]) => unescapeHtml(name));
+  if (doctors.some(({ name }, index) => names[index] !== name)) errors.push(`${homeFile}: doctor names or order differ from the directory`);
   const tests = JSON.parse(await readFile(new URL('../src/data/tests.json', import.meta.url), 'utf8'));
   const missingTests = Object.values(tests).flat().filter((name) => !unescapeHtml(html).includes(name));
   if (missingTests.length) errors.push(`${homeFile}: ${missingTests.length} diagnostic test names missing from initial HTML`);
@@ -80,4 +84,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Generated HTML audit passed: ${localizedRoutes.length} indexable bilingual routes, unique metadata, valid canonical/hreflang/JSON-LD, one GA4 tag per page, 156 tests and 60 doctors in both home documents.`);
+console.log(`Generated HTML audit passed: ${localizedRoutes.length} indexable bilingual routes, unique metadata, valid canonical/hreflang/JSON-LD, one GA4 tag per page, 156 tests and the full doctor directory in both home documents.`);

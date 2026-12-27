@@ -28,8 +28,8 @@ test('keeps every SEO title and description distinct within each language', () =
 
 test('preserves the owner-provided diagnostic and doctor directories', () => {
   expect(Object.values(tests).flat()).toHaveLength(156);
-  expect(getDoctors('en')).toHaveLength(60);
-  expect(getDoctors('bn')).toHaveLength(60);
+  expect(getDoctors('en')).toHaveLength(59);
+  expect(getDoctors('bn')).toHaveLength(59);
 });
 
 test('uses neutral comparison content rather than an unsupported best claim', () => {

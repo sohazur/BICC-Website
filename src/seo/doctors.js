@@ -24,6 +24,11 @@ export const classifyDoctor = (doctor) => {
 const english = flattenDoctors(doctorsEn);
 const bangla = flattenDoctors(doctorsBn);
 
+export const doctorCount = {
+  en: english.length.toLocaleString('en'),
+  bn: bangla.length.toLocaleString('bn-BD')
+};
+
 export const getDoctors = (lang = 'en') => {
   const localized = lang === 'bn' ? bangla : english;
   return localized.map((doctor, index) => ({
